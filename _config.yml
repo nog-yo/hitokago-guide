@@ -1,6 +1,6 @@
 # nog-yo/hitokago-guide の GitHub Pages の Jekyll の設定。baseurl はリポジトリの名前に合わせる
 title: ひとかご
-description: ひとかごは、買い忘れを防ぐ iPhone の買い物リストです。商品を追加すると売り場ごとに並び、お店で手に取ったものをカゴに入れてチェックできます。買い物の記録は iPhone の中だけに保存し、開発者にも外部にも送信しません。
+description: お店のカゴと一緒に使う、iPhone の買い物リスト。商品名を打つだけで、アイコンとカテゴリ付きで追加できます。お店では手に取った商品をアプリでもカゴに入れ、レジのあとにまとめて購入済みに。買った日は履歴に残ります。リストを共有すれば、離れていても同じリストを見ながら手分けして買えます。買い物の記録は iPhone とあなた自身の iCloud に保存し、開発者には送りません。
 # トップのページの題名（「ひとかご | カゴ付きの買い物リスト」。jekyll-seo-tag が使う）
 tagline: カゴ付きの買い物リスト
 lang: ja
@@ -23,7 +23,7 @@ app_store_id: 6829760587
 kramdown:
   toc_levels: 2..3
 # どのページにも、ヘッダーとフッターの間に本文を置く page のレイアウト（_layouts/page.html）と、
-# 共有した時のカードの画像（jekyll-seo-tag が og:image と twitter:card を出す）を付ける。トップは front matter で home のレイアウトにする
+# 共有した時のカードの画像（jekyll-seo-tag が og:image と twitter:card を出す）を付ける。トップとひとかごプラスのページは front matter で home のレイアウトにする
 # （GitHub Actions や手元の jekyll で作った時も、GitHub Pages と同じ見た目にする）
 defaults:
   - scope:
@@ -34,4 +34,4 @@ defaults:
   - scope:
       path: "privacy.md"
     values:
-      description: iPhone アプリ「ひとかご」とこのサイトのプライバシーポリシーです。買い物リストや購入履歴の保存先、外部と通信する場面、お問い合わせで受け取る情報を説明します。
+      description: iPhone アプリ「ひとかご」とこのサイトのプライバシーポリシーです。買い物リストや購入履歴の保存先、iCloud での同期とリストの共有、外部と通信する場面、お問い合わせで受け取る情報を説明します。

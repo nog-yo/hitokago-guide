@@ -1,0 +1,132 @@
+---
+title: ひとかごプラス
+description: 買い物リスト「ひとかご」の有料プラン、ひとかごプラスの説明。できること、料金、加入と解約のしかた、無料のまま使える機能を紹介します。
+layout: home
+---
+{% comment %}
+ひとかごプラス（有料のプラン）のページ。ヘッダーから開く入口なので、トップと同じく区画ごとに地を敷く（Markdown ではなく HTML で書く。見た目は assets/css/style.scss）。
+金額・プランはこのページだけに書く（docs/public-site.md）。Web からは購入できないので、加入のボタンは置かず、アプリのマイページから加入することを書く。
+「できること」の絵と言葉は、アプリの購入の画面（help/screenshots/plus-sheet.png）と同じにする（絵は scripts/make-guide-site-images.swift で切り出す）。
+{% endcomment %}
+{% capture app_store_url %}https://apps.apple.com/jp/app/id{{ site.app_store_id }}{% endcapture %}
+
+<section class="home-hero plus-hero">
+  <div class="home-inner">
+    <div class="home-hero-text">
+      <div class="home-app">
+        <img src="{{ '/images/app-icon.png' | relative_url }}" alt="ひとかごのアイコン" width="88" height="88">
+        <div>
+          <h1>ひとかごプラス</h1>
+          <p>ひとかごの有料プラン</p>
+        </div>
+      </div>
+      <p class="home-catch">みんなで、<br><span>ひとつのかご。</span></p>
+      <p class="home-hero-lead">人を招待してリストを共有すれば、売り場が別でも手分けして買えます。招待された人は無料で参加できます。</p>
+      <p class="plus-price"><b>月額 200 円</b><span>から（税込）</span><a href="#pricing">料金を見る ›</a></p>
+    </div>
+    <div class="plus-example">
+      <figure>
+        <img src="{{ '/images/sharing-cart-other.png' | relative_url }}" alt="卵・乳製品の売り場。ヨーグルトにチェックと「父」の印が付き、牛乳にはまだチェックがありません。" width="440" height="156">
+        <figcaption>父がヨーグルトをカゴに入れたので、自分は残りの牛乳を取ります。</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ '/images/sharing-cart-open.png' | relative_url }}" alt="開いたカゴに、父が入れたヨーグルトと自分が入れた牛乳が1つずつ並んでいます。" width="440" height="148">
+        <figcaption>自分も牛乳をカゴに入れると、二人が取った商品がひとつのカゴにそろいます。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="plus-features" id="features">
+  <div class="home-inner">
+    <h2>できること</h2>
+    <p class="plus-section-lead">加入すると、共有グループを作って人を招待し、共有の商品を追加・編集・削除できます。</p>
+    <ul class="plus-feature-list" role="list">
+      <li>
+        <img src="{{ '/images/plus-feature-together.png' | relative_url }}" alt="" width="60" height="69">
+        <div>
+          <h3>みんなのリストが<wbr>ひとつに</h3>
+          <p>共有した商品は、グループの全員のリストに出ます。誰かが追加・変更した商品も、ほかの人のリストに届きます。</p>
+        </div>
+      </li>
+      <li>
+        <img src="{{ '/images/plus-feature-cart.png' | relative_url }}" alt="" width="112" height="92">
+        <div>
+          <h3>カゴの様子が<wbr>届く</h3>
+          <p>誰かがカゴに入れると、ほかの人のリストにも出ます。手分けして買う時に、同じ商品を二重に買いにくくなります。</p>
+        </div>
+      </li>
+      <li>
+        <img src="{{ '/images/plus-feature-groups.png' | relative_url }}" alt="" width="112" height="77">
+        <div>
+          <h3>グループは<wbr>分けて作れる</h3>
+          <p>「家族」「実家」のように分けられます。共有するのは、共有先に選んだ商品だけです。</p>
+        </div>
+      </li>
+      <li>
+        <img src="{{ '/images/plus-feature-invite.png' | relative_url }}" alt="" width="112" height="69">
+        <div>
+          <h3>招待された人は<wbr>無料</h3>
+          <p>招待された人は無料で参加して、カゴに入れたり購入したりできます。共有の商品の追加・編集・削除には、ひとかごプラスまたはひとかごファミリーが必要です。</p>
+        </div>
+      </li>
+    </ul>
+    <p class="plus-note">共有グループを使うには、iCloud へのサインインとインターネットへの接続が必要です。共有の使い方は、<a href="{{ '/guide/sharing/' | relative_url }}">リストを共有する</a>をご覧ください。</p>
+  </div>
+</section>
+
+<section class="plus-pricing" id="pricing">
+  <div class="home-inner">
+    <h2>料金</h2>
+    <ul class="plus-plans" role="list">
+      <li>
+        <h3>ひとかごプラス</h3>
+        <p class="plus-plan-price"><b>200</b> 円 / 月（税込）</p>
+        <p>加入した人が共有の商品を追加・編集・削除できます。招待した相手は無料で、商品をカゴに入れたり購入済みにしたりできます。</p>
+      </li>
+      <li>
+        <h3>ひとかごファミリー</h3>
+        <p class="plus-plan-price"><b>300</b> 円 / 月（税込）</p>
+        <p>Apple のファミリー共有のメンバー（最大 6 人）が、それぞれ共有の商品を追加・編集・削除できます。</p>
+      </li>
+    </ul>
+    <p>加入はアプリのマイページの「ひとかごプラス」から。<a href="#howto">加入方法を見る</a></p>
+    <div class="plus-note">
+      <p>料金は日本の App Store での価格です。どちらも 1 か月ごとに自動で更新されます。加入する前に、購入の画面に出る料金と条件をご確認ください。</p>
+      <p>自動の更新と請求は、App Store のサブスクリプションの決まりのとおりです。請求は更新の前の 24 時間のうちに行われるので、解約は更新の 24 時間以上前に済ませてください（<a href="https://www.apple.com/jp/legal/internet-services/itunes/jp/terms.html">Apple メディアサービス利用規約</a>の「サブスクリプション」、<a href="https://support.apple.com/ja-jp/118428">Apple のサブスクリプションを解約する</a>）。</p>
+      <p>販売の条件は、<a href="{{ '/disclosure/' | relative_url }}">特定商取引法に基づく表記</a>をご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+<section class="plus-free" id="free">
+  <div class="home-inner">
+    <h2>加入しなくても使えること</h2>
+    <p class="plus-section-lead">共有グループ以外の機能は、加入しなくても、これまでどおり無料で使えます。</p>
+    <dl class="plus-free-list">
+      <div><dt>リストへの追加・カゴ・購入</dt><dd>無料</dd></div>
+      <div><dt>レポート・リマインド</dt><dd>無料</dd></div>
+      <div><dt>購入先とカテゴリの管理</dt><dd>無料</dd></div>
+      <div><dt>カテゴリとアイコンの自動の判定</dt><dd>無料</dd></div>
+      <div><dt>iCloud での自分の iPhone どうしの同期</dt><dd>無料</dd></div>
+      <div><dt>招待されたグループへの参加</dt><dd>無料</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="plus-howto" id="howto">
+  <div class="home-inner">
+    <h2>加入する</h2>
+    <p>マイページの「ひとかごプラス」をタップし、プランを選んで加入します。支払いは App Store で行います。</p>
+    <p>別の iPhone や入れ直したアプリで加入が反映されない時は、同じ画面の「サブスクリプションを復元」をタップしてください。</p>
+
+    <h2>プランの変更・解約</h2>
+    <p>加入中にマイページの「ひとかごプラス」をタップすると、App Store のサブスクリプションの画面が開き、プランの変更と解約ができます。「設定」アプリの自分の名前 →「サブスクリプション」からもできます。解約しても、次の更新日までは使えます。ファミリー共有で受け取ったひとかごファミリーは、購入した人が変更・解約します。</p>
+    <p>解約したり期限が切れたりしても、グループと共有の商品はそのまま残ります。グループの人は、これまでどおり共有の商品をカゴに入れたり購入済みにしたりできます。</p>
+
+    <div class="plus-get">
+      <p>ひとかごをまだお使いでない方は、App Store から入手できます。</p>
+      <a class="home-download" href="{{ app_store_url }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
+    </div>
+  </div>
+</section>
