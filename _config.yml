@@ -1,8 +1,6 @@
 # nog-yo/hitokago-guide の GitHub Pages の Jekyll の設定。baseurl はリポジトリの名前に合わせる
 title: ひとかご
 description: お店のカゴと一緒に使う、iPhone の買い物リスト。商品名を打つだけで、アイコンとカテゴリ付きで追加できます。お店では手に取った商品をアプリでもカゴに入れ、レジのあとにまとめて購入済みに。買った日は履歴に残ります。リストを共有すれば、離れていても同じリストを見ながら手分けして買えます。買い物の記録は iPhone とあなた自身の iCloud に保存し、開発者には送りません。
-# トップのページの題名（「ひとかご | カゴ付きの買い物リスト」。jekyll-seo-tag が使う）
-tagline: カゴ付きの買い物リスト
 lang: ja
 url: https://nog-yo.github.io
 baseurl: /hitokago-guide

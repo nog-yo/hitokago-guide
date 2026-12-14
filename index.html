@@ -1,5 +1,7 @@
 ---
-title: ひとかご
+# 検索結果の題名と、共有した時の題名（_layouts/default.html が、トップだけこのまま出す）
+title: ひとかご｜買い忘れを防ぐ買い物リストアプリ（iPhone）
+title_is_complete: true
 layout: home
 ---
 {% comment %}
@@ -66,7 +68,7 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
     </div>
     <div class="home-hero-shot">
       <div class="home-hero-device">
-        <img src="{{ '/images/home-hero.png' | relative_url }}" alt="買い物タブの画面。売り場ごとに並んだ商品のカードと、キャベツとにんじんの入ったカゴ。にんじんと豚こまは「家族」のグループに共有している商品で、にんじんは母がカゴに入れた" width="320" height="695">
+        <img src="{{ '/images/home-hero.png' | relative_url }}" alt="買い物タブの画面。売り場ごとに並んだ商品のカードと、キャベツとにんじんの入ったカゴ。トマトとにんじんは「家族」のグループに共有している商品で、にんじんは父が追加して母がカゴに入れた" width="320" height="695">
       </div>
     </div>
   </div>
@@ -101,7 +103,15 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
       <li><a href="{{ guide.url | relative_url }}"><b>{{ guide.title }}</b><span>{{ guide.summary }}</span></a></li>
       {% endfor %}
     </ul>
-    <p><a href="{{ '/faq/' | relative_url }}">よくある質問（Q&amp;A）</a></p>
+    <p>無料で使える範囲や、広告・アカウント登録については、<a href="{{ '/faq/' | relative_url }}">よくある質問（Q&amp;A）</a>にまとめています。</p>
+
+    <h3>買い物のヒント</h3>
+    <ul class="home-cards" role="list">
+      {% assign articles = site.pages | where_exp: "item", "item.article_order != nil" | sort: "article_order" %}
+      {% for article in articles %}
+      <li><a href="{{ article.url | relative_url }}"><b>{{ article.title }}</b><span>{{ article.summary }}</span></a></li>
+      {% endfor %}
+    </ul>
     <p class="home-guide-note">アプリの更新により、画面や動きがこのサイトの説明と異なる場合があります。</p>
   </div>
 </section>
@@ -134,3 +144,24 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
     <p>アプリを気に入っていただけたら、App Store でレビューをいただけると励みになります。<br><a href="https://apps.apple.com/app/id{{ site.app_store_id }}?action=write-review">App Store でレビューを書く ›</a></p>
   </div>
 </section>
+
+{% comment %}
+検索エンジンに、このページが iPhone のアプリの紹介であることを伝える構造化データ（schema.org の MobileApplication）。
+評価（aggregateRating）と対応する OS の版は、変わるたびに直すことになるので入れない。
+価格（offers）は、このページの本文に価格を書いていないので入れない（Google は、ページで読めないことを構造化データに書かないよう求めている）。
+{% endcomment %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": {{ site.title | jsonify }},
+  "description": {{ site.description | jsonify }},
+  "operatingSystem": "iOS",
+  "applicationCategory": "ShoppingApplication",
+  "inLanguage": {{ site.lang | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "installUrl": {{ app_store_url | strip | jsonify }},
+  "image": {{ '/images/app-icon.png' | absolute_url | jsonify }},
+  "screenshot": {{ '/images/home-hero.png' | absolute_url | jsonify }}
+}
+</script>

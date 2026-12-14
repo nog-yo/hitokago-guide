@@ -11,7 +11,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+{% comment %}
+front matter に title_is_complete: true のあるページ（今はトップだけ）は、title（アプリの名前と、何のアプリかの一言）を、
+検索結果の題名（title）と共有した時の題名（og:title）の両方にそのまま使う。
+jekyll-seo-tag に title を作らせると「ページの題名 | ひとかご」になり、アプリの名前が 2 度出るので、このページだけ title を自前で出す。
+{% endcomment %}
+{% if page.title_is_complete %}
+    <title>{{ page.title | escape }}</title>
+{% seo title=false %}
+{% else %}
 {% seo %}
+{% endif %}
     {% comment %}iOS の Safari が、ページの上に App Store へのバナー（Smart App Banner）を出す{% endcomment %}
     <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
     <meta name="theme-color" content="#38835E">
