@@ -19,7 +19,7 @@ description: 買い物リスト「ひとかご」に商品を追加する方法�
 
 売り場の分類を変えたい時はカテゴリをタップします。たとえば牛乳には「卵・乳製品」が自動で付き、一覧から別の売り場も選べます。
 
-![自動で選ばれた「卵・乳製品」に印が付いたカテゴリの一覧]({{ '/images/adding-category-auto.png' | relative_url }}){: width="402" height="426" loading="lazy"}
+![自動で選ばれた「卵・乳製品」に印が付いたカテゴリの一覧]({{ '/images/adding-category-auto.png' | relative_url }}){: width="402" height="446" loading="lazy"}
 
 商品名の左のアイコンもタップして選び直せます。いつもの商品に自分が見つけやすい絵を付けておけます。
 
@@ -31,7 +31,7 @@ description: 買い物リスト「ひとかご」に商品を追加する方法�
 
 帰りに洗剤を買いたい時は、商品名を入力したところで「リマインド」をタップ。スイッチをオンにし、通知してほしい日時を選んで商品を追加します。
 
-![洗濯洗剤の追加パネルで「リマインド」の設定を開いたところ]({{ '/images/flow-reminder-add.png' | relative_url }}){: width="440" height="365" loading="lazy"}
+![洗濯洗剤の追加パネルで「リマインド」の設定を開いたところ]({{ '/images/flow-reminder-add.png' | relative_url }}){: width="402" height="365" loading="lazy"}
 
 ## 前に買った商品は、候補から追加する {#suggestions}
 
@@ -39,19 +39,19 @@ description: 買い物リスト「ひとかご」に商品を追加する方法�
 
 候補は1文字目から出て、読みでも探せます。「ぎゅう」と打てば「牛乳」が出ます。前に買ったことのない商品も、よく買う商品なら候補に並ぶので、選ぶだけで商品名を入力できます。
 
-![「りん」と入力した時の候補に、前に買ったみりん・プリン・りんごと、りんごジュースやリンスなどのよく買う商品が並ぶ]({{ '/images/adding-suggestions.png' | relative_url }}){: width="440" height="539" loading="lazy"}
+![「りん」と入力した時の候補に、前に買ったみりん・プリン・りんごと、りんごジュースやリンスなどのよく買う商品が並ぶ]({{ '/images/adding-suggestions.png' | relative_url }}){: width="440" height="540" loading="lazy"}
 
 ## 買い足す頃の商品を見つける
 
 商品名を打つ前の「そろそろ買う頃」には、これまでに買った間隔から、買い足す頃の商品が並びます。必要なものがあれば、ここから選べます。
 
-![商品名が空の追加パネルに出る「そろそろ買う頃」の候補]({{ '/images/adding-restock.png' | relative_url }}){: width="402" height="356" loading="lazy"}
+![商品名が空の追加パネルに出る「そろそろ買う頃」の候補]({{ '/images/adding-restock.png' | relative_url }}){: width="440" height="540" loading="lazy"}
 
 ## Safari で見つけた商品を控える
 
 商品のページで共有メニューから「ひとかご」を選びます。商品名を確認して「↑」を押すと、URL も一緒に残せます。
 
-![Safari から開いた追加パネルに商品名と URL が入っている]({{ '/images/adding-share-sheet.png' | relative_url }}){: width="402" height="256" loading="lazy"}
+![Safari から開いた追加パネルに商品名が入り、URL のボタンの印が塗りの形になっている]({{ '/images/adding-share-sheet.png' | relative_url }}){: width="402" height="140" loading="lazy"}
 
 ## 追加した商品を編集・削除する {#edit}
 

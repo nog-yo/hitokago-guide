@@ -299,6 +299,29 @@ html { scroll-padding-top: 64px; }
   img { display: block; width: 100%; height: auto; }
 }
 
+// トップの動画（App Store のプレビューと同じ。docs/app-preview.md）。広い画面では、ヒーローの右の静止画の代わりに置き、
+// 「買い物の基本の流れ」には出さない（縦長の動画で左右が空かないように。同じ画面が続けて 2 つ並ばないように）。
+// 動画の中に端末の枠と緑の地の場面があるので、CSS の枠は付けず、角丸と影だけにする（枠の中に枠が見えないように）。
+// 再生する前は、静止画と同じ home-hero.png を見せる。狭い画面では、ヒーローの右の列が動画には小さいので静止画のままにし、
+// 動画は「買い物の基本の流れ」に置く
+.home-hero-video { display: none; }
+@media (min-width: 721px) {
+  .home-hero-device { display: none; }
+  .home-hero-video {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 886 / 1920;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 36px;
+    background: #2F7F5F;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  }
+  .home-flow-video { display: none; }
+}
+
 // 使い方への入口（アプリのマイページから来た人がすぐ選べるよう、ヒーローの直下に置く）
 .home .home-guide {
   background: var(--grouped);
@@ -320,6 +343,41 @@ html { scroll-padding-top: 64px; }
   // 手順 3 は、スライドの途中の画像のすぐ下に、スライドした後の帯を置く
   img + img { margin-top: 8px; }
   @media (max-width: 800px) { grid-template-columns: 1fr; }
+}
+
+// 狭い画面では、手順の上に動画を置く（上の「トップの動画」）。動画の中に端末の枠と字幕があるので、枠は付けずに角だけ丸める
+.home-flow-video {
+  margin: 16px 0 8px;
+  text-align: center;
+  video {
+    display: inline-block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 16px;
+    background: #2F7F5F;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+}
+
+// 3 列の時は、見出し・説明・画像の行を 3 つの手順でそろえる（見出しの行数と説明の長さが違うと、画像の始まりが階段状にずれるため）。
+// 行をそろえるには項目を grid（subgrid）にする必要があり、番号の印（::marker）が出なくなるので、番号は見出しの前に自分で出す。
+// 項目の表示を変えると Safari が一覧として読み上げなくなることがあるので、ol に role="list" を付けている
+@media (min-width: 801px) {
+  .home-flow { counter-reset: flow; }
+  .home-flow > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    counter-increment: flow;
+  }
+  .home-flow h3 { position: relative; }
+  .home-flow h3::before {
+    content: counter(flow) ".";
+    position: absolute;
+    right: calc(100% + 0.4em);
+  }
 }
 
 // 手順の見出しの終わりに、その手順でアプリの画面で押す所の絵を置く。

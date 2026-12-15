@@ -1,0 +1,5 @@
+{%- comment -%}
+トップの動画（App Store のプレビューと同じ。docs/app-preview.md）。PC ではヒーロー、狭い画面では「買い物の基本の流れ」に置くので、
+同じ書き方を 2 か所から呼ぶ。自動再生はしない（字幕を最初から読む作りで、11MB を来た人全員に読み込ませないため）
+{%- endcomment -%}
+<video class="{{ include.class }}" src="{{ '/videos/app-preview.mp4' | relative_url }}" poster="{{ include.poster | relative_url }}" width="320" height="693" controls muted playsinline preload="none" aria-label="30 秒の動画。商品名を数文字打って候補から追加し、購入先とメモも付ける。お店でカードをタップしてカゴに入れ、スライドで購入する。レポートで買った商品と、商品の購入履歴を見る"></video>

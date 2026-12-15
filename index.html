@@ -70,6 +70,7 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
       <div class="home-hero-device">
         <img src="{{ '/images/home-hero.png' | relative_url }}" alt="買い物タブの画面。売り場ごとに並んだ商品のカードと、キャベツとにんじんの入ったカゴ。トマトとにんじんは「家族」のグループに共有している商品で、にんじんは父が追加して母がカゴに入れた" width="320" height="695">
       </div>
+      {% include app-preview-video.html class="home-hero-video" poster="/images/home-hero.png" %}
     </div>
   </div>
 </section>
@@ -77,22 +78,31 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
 <section class="home-guide" id="guide">
   <div class="home-inner">
     <h2>買い物の基本の流れ</h2>
-    <ol class="home-flow">
+    <div class="home-flow-video">
+      {% include app-preview-video.html poster="/images/app-preview-poster.png" %}
+    </div>
+    <ol class="home-flow" role="list">
       <li>
         <h3>家で、買うものを<span class="home-flow-tail">追加する<img class="home-flow-mark" src="{{ '/images/flow-mark-add.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
         <p>買い物タブの「＋」をタップ。商品名を打って「↑」を押すと、リストに追加できます。</p>
-        <img loading="lazy" src="{{ '/images/flow-add-panel.png' | relative_url }}" alt="ブロッコリーを入力した追加パネル。商品名の右に追加の矢印がある" width="440" height="144">
+        <div class="home-flow-shots">
+          <img loading="lazy" src="{{ '/images/flow-add-panel.png' | relative_url }}" alt="ブロッコリーを入力した追加パネル。商品名の右に追加の矢印がある" width="440" height="144">
+        </div>
       </li>
       <li>
-        <h3>お店で、取った商品を<span class="home-flow-tail">カゴへ<img class="home-flow-mark" src="{{ '/images/flow-mark-cart.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
-        <p>お店のカゴに入れたら、その商品のカードをタップ。チェックが付き、その売り場でまだ取っていない商品が分かります。</p>
-        <img loading="lazy" src="{{ '/images/flow-card-view.png' | relative_url }}" alt="野菜・果物の売り場で、カゴに入れたキャベツとにんじんにチェックが付き、トマトが残っている" width="440" height="342">
+        <h3>お店で、手に取った商品を<span class="home-flow-tail">カゴへ<img class="home-flow-mark" src="{{ '/images/flow-mark-cart.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
+        <p>お店のカゴに入れたら、その商品のカードをタップ。チェックが付き、その売り場でまだ手に取っていない商品が分かります。</p>
+        <div class="home-flow-shots">
+          <img loading="lazy" src="{{ '/images/flow-card-view.png' | relative_url }}" alt="野菜・果物の売り場で、カゴに入れたキャベツとにんじんにチェックが付き、トマトが残っている" width="440" height="309">
+        </div>
       </li>
       <li>
         <h3>レジのあとで、まとめて<span class="home-flow-tail">購入済みにする<img class="home-flow-mark" src="{{ '/images/flow-mark-purchased.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
         <p>カゴを開いて、左端の丸を右端までスライド。買ったものは日付ごとに履歴に残り、今日買わなかったものは次のリストに残ります。</p>
-        <img loading="lazy" src="{{ '/images/flow-slide-to-purchase.png' | relative_url }}" alt="カゴの下の帯で、白い丸を右へスライドしている途中" width="430" height="199">
-        <img loading="lazy" src="{{ '/images/flow-purchase-complete.png' | relative_url }}" alt="右端までスライドした後の帯。「お買い物完了！」と出て、右端の丸がチェックになっている" width="430" height="58">
+        <div class="home-flow-shots">
+          <img loading="lazy" src="{{ '/images/flow-slide-to-purchase.png' | relative_url }}" alt="カゴの下の帯で、白い丸を右へスライドしている途中" width="430" height="185">
+          <img loading="lazy" src="{{ '/images/flow-purchase-complete.png' | relative_url }}" alt="右端までスライドした後の帯。「お買い物完了！」と出て、右端の丸がチェックになっている" width="430" height="58">
+        </div>
       </li>
     </ol>
 
