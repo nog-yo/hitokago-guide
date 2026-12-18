@@ -345,8 +345,9 @@ html { scroll-padding-top: 64px; }
   @media (max-width: 800px) { grid-template-columns: 1fr; }
 }
 
-// 狭い画面では、手順の上に動画を置く（上の「トップの動画」）。動画の中に端末の枠と字幕があるので、枠は付けずに角だけ丸める
-.home-flow-video {
+// 狭い画面では、手順の上に動画を置く（上の「トップの動画」）。使い方のページの動画（_includes/widget-video.html）も同じ見た目にする。
+// 動画の中に端末の枠と字幕があるので、枠は付けずに角だけ丸める
+.home-flow-video, .guide-video {
   margin: 16px 0 8px;
   text-align: center;
   video {

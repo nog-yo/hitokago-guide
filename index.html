@@ -11,6 +11,7 @@ layout: home
 プライバシーの区画は privacy.md の「まとめ」と合わせる。データの扱いが変わる版では、ポリシーと一緒にここも直す（docs/public-site.md）。
 {% endcomment %}
 {% capture app_store_url %}https://apps.apple.com/jp/app/id{{ site.app_store_id }}{% endcapture %}
+{% capture app_store_download_url %}https://apps.apple.com/app/apple-store/id{{ site.app_store_id }}?{{ site.app_store_campaign }}{% endcapture %}
 
 {% comment %}
 ヒーローの約束とプライバシーの区画で使う印。<use href="#mark-…"> で呼び出す。
@@ -59,7 +60,7 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
       </div>
       <p class="home-catch">買い物リストに、<br><span>カゴがついた</span></p>
       <p class="home-hero-lead"><span class="home-hero-lead-store">お店で手に取った商品を、アプリでもカゴに。<br></span>リストを共有すれば、売り場が別でも手分けして買えます。</p>
-      <a class="home-download" href="{{ app_store_url }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
+      <a class="home-download" href="{{ app_store_download_url | escape }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
       <ul class="home-promises">
         <li><svg width="18" height="18" aria-hidden="true"><use href="#mark-lock-phone"/></svg><a href="#privacy">開発者へのデータ送信なし</a></li>
         <li><svg width="18" height="18" aria-hidden="true"><use href="#mark-no-account"/></svg><a href="#privacy">アカウント登録不要</a></li>

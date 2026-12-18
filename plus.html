@@ -6,9 +6,10 @@ layout: home
 {% comment %}
 ひとかごプラス（有料のプラン）のページ。ヘッダーから開く入口なので、トップと同じく区画ごとに地を敷く（Markdown ではなく HTML で書く。見た目は assets/css/style.scss）。
 金額・プランはこのページだけに書く（docs/public-site.md）。Web からは購入できないので、加入のボタンは置かず、アプリのマイページから加入することを書く。
-「できること」の絵と言葉は、アプリの購入の画面（help/screenshots/plus-sheet.png）と同じにする（絵は scripts/make-guide-site-images.swift で切り出す）。
+「できること」の絵と言葉は、アプリの購入の画面（help/screenshots/plus-sheet.png）の、加入するとできることの項目と同じにする（絵は scripts/make-guide-site-images.swift で切り出す）。
+購入の画面の最後の項目「加入しなくても使えること」は、このページでは同じ名前の節（#free）に当たるので、「できること」には並べない。
 {% endcomment %}
-{% capture app_store_url %}https://apps.apple.com/jp/app/id{{ site.app_store_id }}{% endcapture %}
+{% capture app_store_download_url %}https://apps.apple.com/app/apple-store/id{{ site.app_store_id }}?{{ site.app_store_campaign }}{% endcapture %}
 
 <section class="home-hero plus-hero">
   <div class="home-inner">
@@ -40,38 +41,24 @@ layout: home
 <section class="plus-features" id="features">
   <div class="home-inner">
     <h2>できること</h2>
-    <p class="plus-section-lead">加入すると、共有グループを作って人を招待し、共有の商品を追加・編集・削除できます。</p>
+    <p class="plus-section-lead">加入すると、共有グループを作って人を招待し、共有の商品を追加・編集・削除できます。ホーム画面のウィジェットからも、商品をカゴに入れられます。</p>
     <ul class="plus-feature-list" role="list">
-      <li>
-        <img src="{{ '/images/plus-feature-together.png' | relative_url }}" alt="" width="60" height="69">
-        <div>
-          <h3>みんなのリストが<wbr>ひとつに</h3>
-          <p>共有した商品は、グループの全員のリストに出ます。誰かが追加・変更した商品も、ほかの人のリストに届きます。</p>
-        </div>
-      </li>
       <li>
         <img src="{{ '/images/plus-feature-cart.png' | relative_url }}" alt="" width="112" height="92">
         <div>
-          <h3>カゴの様子が<wbr>届く</h3>
-          <p>誰かがカゴに入れると、ほかの人のリストにも出ます。手分けして買う時に、同じ商品を二重に買いにくくなります。</p>
+          <h3>グループ共有</h3>
+          <p>家族などを招待して、選んだ商品を共有できます。グループは複数作れて、どのグループの商品も自分だけの商品も、ひとつのリストで見られます。</p>
         </div>
       </li>
       <li>
-        <img src="{{ '/images/plus-feature-groups.png' | relative_url }}" alt="" width="112" height="77">
+        <img src="{{ '/images/plus-feature-widget.png' | relative_url }}" alt="" width="112" height="115">
         <div>
-          <h3>グループは<wbr>分けて作れる</h3>
-          <p>「家族」「実家」のように分けられます。共有するのは、共有先に選んだ商品だけです。</p>
-        </div>
-      </li>
-      <li>
-        <img src="{{ '/images/plus-feature-invite.png' | relative_url }}" alt="" width="112" height="69">
-        <div>
-          <h3>招待された人は<wbr>無料</h3>
-          <p>招待された人は無料で参加して、カゴに入れたり購入したりできます。共有の商品の追加・編集・削除には、ひとかごプラスまたはひとかごファミリーが必要です。</p>
+          <h3>ウィジェットから<wbr>カゴに</h3>
+          <p>中と大のウィジェットが使えるようになり、たくさんの商品を一度に見られます。ウィジェットの商品をタップすると、そのままカゴに入れられます（iOS 27 以降）。</p>
         </div>
       </li>
     </ul>
-    <p class="plus-note">共有グループを使うには、iCloud へのサインインとインターネットへの接続が必要です。共有の使い方は、<a href="{{ '/guide/sharing/' | relative_url }}">買い物リストを共有する</a>をご覧ください。</p>
+    <p class="plus-note">共有グループを使うには、iCloud へのサインインとインターネットへの接続が必要です。使い方は、<a href="{{ '/guide/sharing/' | relative_url }}">買い物リストを共有する</a>と<a href="{{ '/guide/widgets/' | relative_url }}">買い物リストをホーム画面のウィジェットに出す</a>をご覧ください。</p>
   </div>
 </section>
 
@@ -82,12 +69,12 @@ layout: home
       <li>
         <h3>ひとかごプラス</h3>
         <p class="plus-plan-price"><b>200</b> 円 / 月（税込）</p>
-        <p>加入した人が共有の商品を追加・編集・削除できます。招待した相手は無料で、商品をカゴに入れたり購入済みにしたりできます。</p>
+        <p>加入した人が共有の商品を追加・編集・削除でき、ウィジェットからカゴに入れる操作と中・大のウィジェット（iOS 27 以降）も使えます。招待した相手は無料で、商品をカゴに入れたり購入済みにしたりできます。</p>
       </li>
       <li>
         <h3>ひとかごファミリー</h3>
         <p class="plus-plan-price"><b>300</b> 円 / 月（税込）</p>
-        <p>Apple のファミリー共有のメンバー（最大 6 人）が、それぞれ共有の商品を追加・編集・削除できます。</p>
+        <p>Apple のファミリー共有のメンバー（最大 6 人）が、それぞれひとかごプラスと同じ機能を使えます。</p>
       </li>
     </ul>
     <p>加入はアプリのマイページの「ひとかごプラス」から。<a href="#howto">加入方法を見る</a></p>
@@ -102,7 +89,7 @@ layout: home
 <section class="plus-free" id="free">
   <div class="home-inner">
     <h2>加入しなくても使えること</h2>
-    <p class="plus-section-lead">共有グループ以外の機能は、加入しなくても、これまでどおり無料で使えます。</p>
+    <p class="plus-section-lead">次のことは、加入しなくても無料で使えます。</p>
     <dl class="plus-free-list">
       <div><dt>リストへの追加・カゴ・購入</dt><dd>無料</dd></div>
       <div><dt>レポート・リマインド</dt><dd>無料</dd></div>
@@ -110,6 +97,7 @@ layout: home
       <div><dt>カテゴリとアイコンの自動の判定</dt><dd>無料</dd></div>
       <div><dt>iCloud での自分の iPhone どうしの同期</dt><dd>無料</dd></div>
       <div><dt>招待されたグループへの参加</dt><dd>無料</dd></div>
+      <div><dt>小のウィジェット（商品を見る）</dt><dd>無料</dd></div>
     </dl>
   </div>
 </section>
@@ -122,11 +110,11 @@ layout: home
 
     <h2>プランの変更・解約</h2>
     <p>加入中にマイページの「ひとかごプラス」をタップすると、App Store のサブスクリプションの画面が開き、プランの変更と解約ができます。「設定」アプリの自分の名前 →「サブスクリプション」からもできます。解約しても、次の更新日までは使えます。ファミリー共有で受け取ったひとかごファミリーは、購入した人が変更・解約します。</p>
-    <p>解約したり期限が切れたりしても、グループと共有の商品はそのまま残ります。グループの人は、これまでどおり共有の商品をカゴに入れたり購入済みにしたりできます。</p>
+    <p>解約したり期限が切れたりしても、グループと共有の商品はそのまま残ります。グループの人は、これまでどおり共有の商品をカゴに入れたり購入済みにしたりできます。利用の期限が切れた後にアプリを開くと、ウィジェットの中と大には「ひとかごプラスが必要です」と出ます。小のウィジェットでは、これまでどおり商品を見られます。</p>
 
     <div class="plus-get">
       <p>ひとかごをまだお使いでない方は、App Store から入手できます。</p>
-      <a class="home-download" href="{{ app_store_url }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
+      <a class="home-download" href="{{ app_store_download_url | escape }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
     </div>
   </div>
 </section>

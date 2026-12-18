@@ -17,6 +17,9 @@ webmaster_verifications:
   google: Pn35TFsX1R9Bpgtu758KYm2SH3qwHmxTm9DM-RqNwB4
 # App Store のアプリの ID（ダウンロードとレビューのリンク、Smart App Banner）
 app_store_id: 6829760587
+# 公開サイトのリンクから App Store に来た人の初回ダウンロードなどを、App Store Connect のアナリティクスで見るための、キャンペーンリンクの目印
+# （pt は開発者ごとに決まった番号、ct はキャンペーン名、mt は 8 に固定）。ダウンロードのリンクの末尾に付ける
+app_store_campaign: "pt=129717692&ct=website&mt=8"
 # 使い方のページの先頭の目次（_includes/toc.html。kramdown の自動目次）に載せる見出しの段
 kramdown:
   toc_levels: 2..3

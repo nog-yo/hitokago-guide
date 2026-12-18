@@ -71,5 +71,5 @@ description: スーパーやドラッグストアでの買い忘れを防ぐコ�
 
 ひとかごは、ここで紹介した工夫を1つにまとめた iPhone の買い物リストです。アカウント登録は不要で、広告はありません。
 
-- [App Store でひとかごを見る](https://apps.apple.com/jp/app/id{{ site.app_store_id }})
+- [App Store でひとかごを見る](https://apps.apple.com/app/apple-store/id{{ site.app_store_id }}?{{ site.app_store_campaign }})
 - [買い物の基本の流れ]({{ '/#guide' | relative_url }})
