@@ -69,6 +69,163 @@ a { color: var(--link); }
   padding-top: 24px;
   border-top: 1px solid var(--line);
 }
+// 使い方のページの、画面の全体のスクショ（_includes/guide-screen.html）。切り抜きだけでは画面のどこの話かが分からないので、
+// 端末の枠に入れた全体を見せ、注目する所を枠で示す。枠はトップの端末（.home-hero-device）と同じく、濃い緑の細い縁と角丸だけにする
+// （Apple 製品に固有の細部を描かない）。縁は box-shadow で画像の外に描き、端末の大きさ（注目の枠の位置の基準）に含めない。
+// 端末の枠の形は、トップの見取り図（.home-screens-device）と同じ
+.guide-screen {
+  // 番号の白い数字（12px）が読める濃さにする（白との比 5.2）
+  --mark: #C2410C;
+  margin: 20px 0 32px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  figcaption { width: 100%; display: grid; gap: 14px; }
+  figcaption p { margin: 0; font-size: 14px; color: var(--sub-ink); }
+}
+.guide-screen-device, .home-screens-device {
+  border-radius: 12.5% / 5.75%;
+  box-shadow: 0 0 0 4px #1E433A, 0 12px 28px rgba(0, 0, 0, 0.2);
+  @media (prefers-color-scheme: dark) { box-shadow: 0 0 0 4px #3A7A5E; }
+}
+.guide-screen-device {
+  position: relative;
+  // iPhone の幅では、画面の全体と次の文が 1 画面に入り、商品名が読める大きさにする
+  width: 70%;
+  max-width: 264px;
+}
+.markdown-body .guide-screen-device img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  border-radius: 12.5% / 5.75%;
+  background: #F2F2F7;
+}
+.guide-screen-mark {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2.5px solid var(--mark);
+  border-radius: 9px;
+  // 緑のカードや青のボタンの上でも枠が見えるよう、外に白い縁を付ける
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+  // 番号の丸は、枠の中身を隠さないよう、枠の外（左。右寄りの枠は右）に出す
+  b {
+    position: absolute;
+    top: 50%;
+    left: -24px;
+    margin-top: -10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--mark);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.9);
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+  }
+}
+.guide-screen-mark-right b { left: auto; right: -24px; }
+.markdown-body .guide-screen-labels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  counter-reset: guide-mark;
+  font-size: 14px;
+  li {
+    counter-increment: guide-mark;
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 8px;
+    margin: 0;
+  }
+  li::before {
+    content: counter(guide-mark);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--mark);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+  }
+  // 枠が 1 つの時は番号を付けず、枠と同じ形の印にする
+  &.guide-screen-labels-single li::before {
+    content: "";
+    box-sizing: border-box;
+    width: 18px;
+    height: 14px;
+    margin-top: 4px;
+    border: 2.5px solid var(--mark);
+    border-radius: 4px;
+    background: none;
+  }
+}
+.guide-screen-zoom {
+  display: grid;
+  gap: 4px;
+  span { font-size: 12px; color: var(--sub-ink); }
+}
+.markdown-body .guide-screen-zoom img {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+// 広い画面では、端末を左に寄せ、右に説明と拡大を並べる（端末だけが中央に浮かないように）
+@media (min-width: 721px) {
+  .guide-screen {
+    grid-template-columns: 240px minmax(0, 440px);
+    justify-content: start;
+    justify-items: start;
+    align-items: center;
+    gap: 40px;
+    margin-left: 8px;
+  }
+  .guide-screen-device { width: 240px; }
+}
+.markdown-body .guide-screen-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub-ink);
+}
+// 2 つの画面を見比べる時（「自分の iPhone」と「母の iPhone」など）は、どの幅でも横に並べ、説明をそれぞれの下に置く
+.guide-screens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 32px;
+  max-width: 600px;
+  .guide-screen {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    justify-items: center;
+    align-content: start;
+    align-items: start;
+    gap: 12px;
+    margin: 0;
+  }
+  .guide-screen-device { width: 92%; max-width: 240px; }
+  .guide-screen-labels { font-size: 13px; }
+}
+
+// 使い方のページの切り抜きの画像に添える、アプリのどの画面かの札（「マイページ › カテゴリの管理」など）
+.markdown-body .guide-place {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub-ink);
+}
+.markdown-body .guide-place + p img {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
 // まとまりの見出しのすぐ後の項目には線を引かない（見出しの下線と二重になるため）
 .markdown-body h2 + h3 {
   margin-top: 24px;
@@ -415,6 +572,48 @@ html { scroll-padding-top: 64px; }
   b::after { content: " ›"; color: var(--sub-ink); }
   span { display: block; font-size: 13px; line-height: 1.6; color: var(--sub-ink); }
 }
+// 使い方のページへのカードに、そのページで見せる画面の一部を添える（どんな画面の話かが、題名を読む前に分かるように）
+.home-cards-pictured a {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    object-fit: cover;
+    object-position: 50% 0;
+    background: #F2F2F7;
+  }
+}
+// アプリの 3 つのタブの画面を並べた見取り図。狭い画面では、横に送って見る（キーボードでも送れるよう、index.html で tabindex を付けている）
+.home-screens {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  li { display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; }
+  b { font-size: 15px; margin-top: 8px; }
+  span { font-size: 13px; line-height: 1.6; color: var(--sub-ink); }
+  @media (max-width: 720px) {
+    grid-template-columns: repeat(3, 62%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 4px 12px;
+    li { scroll-snap-align: center; }
+  }
+}
+// 端末の枠の形は、使い方のページの画面の全体（.guide-screen-device）と同じ指定を使う
+.home-screens-device {
+  width: 100%;
+  max-width: 220px;
+  img { display: block; width: 100%; height: auto; border-radius: 12.5% / 5.75%; background: #F2F2F7; }
+}
 
 .home-guide-note { font-size: 13px; color: var(--sub-ink); margin: 12px 0 0 !important; }
 
@@ -634,6 +833,8 @@ p.plus-note { margin: 16px 0 0; }
     @media (max-width: 720px) { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px; }
   }
   img { justify-self: center; max-width: 100%; height: auto; }
+  // その機能を使っている時の実際の画面。絵と言葉の下に、カードの幅で置く
+  .plus-feature-shot { grid-column: 1 / -1; align-self: start; border-radius: 12px; }
   // 見出しは、言葉の切れ目（原稿の <wbr>）で折り返す。文字を大きくして切れ目だけでは収まらない時は、どこでも折り返す
   h3 { font-size: 18px; margin: 0 0 6px; word-break: keep-all; overflow-wrap: anywhere; }
   p { font-size: 14px; line-height: 1.65; color: var(--sub-ink); margin: 0; }

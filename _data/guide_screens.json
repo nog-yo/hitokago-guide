@@ -1,0 +1,452 @@
+{
+  "add-name" : {
+    "marks" : {
+      "category" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 52.58,
+        "width" : 36.21
+      },
+      "name-field" : {
+        "height" : 5.65,
+        "left" : 18.18,
+        "top" : 56.59,
+        "width" : 64.09
+      },
+      "name-row" : {
+        "height" : 5.65,
+        "left" : 2.73,
+        "top" : 56.59,
+        "width" : 81.82
+      },
+      "submit" : {
+        "height" : 5.65,
+        "left" : 85,
+        "side" : "right",
+        "top" : 56.59,
+        "width" : 12.27
+      }
+    }
+  },
+  "card" : {
+    "marks" : {
+      "card" : {
+        "height" : 12.8,
+        "left" : 34.24,
+        "top" : 18.06,
+        "width" : 31.29
+      },
+      "cart-knob" : {
+        "height" : 6.69,
+        "left" : 1.82,
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "category" : {
+        "height" : 4.01,
+        "left" : 2.73,
+        "top" : 13.84,
+        "width" : 94.55
+      },
+      "layout" : {
+        "height" : 4.18,
+        "left" : 77.73,
+        "side" : "right",
+        "top" : 6.66,
+        "width" : 19.55
+      },
+      "no-store-toggle" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 10.7,
+        "width" : 94.55
+      },
+      "plus" : {
+        "height" : 6.69,
+        "left" : 83.64,
+        "side" : "right",
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "shared" : {
+        "height" : 12.8,
+        "left" : 34.24,
+        "top" : 18.06,
+        "width" : 62.88
+      },
+      "stores" : {
+        "height" : 4.43,
+        "left" : 2.73,
+        "top" : 6.49,
+        "width" : 74.09
+      },
+      "tabs" : {
+        "height" : 6.49,
+        "left" : 18.86,
+        "top" : 91.32,
+        "width" : 62.27
+      }
+    }
+  },
+  "card-unassigned" : {
+    "marks" : {
+      "layout" : {
+        "height" : 4.18,
+        "left" : 77.73,
+        "side" : "right",
+        "top" : 6.66,
+        "width" : 19.55
+      },
+      "no-store-toggle" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 10.7,
+        "width" : 94.55
+      },
+      "plus" : {
+        "height" : 6.69,
+        "left" : 83.64,
+        "side" : "right",
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "stores" : {
+        "height" : 4.43,
+        "left" : 2.73,
+        "top" : 6.49,
+        "width" : 73.86
+      },
+      "tabs" : {
+        "height" : 6.49,
+        "left" : 18.86,
+        "top" : 91.32,
+        "width" : 62.27
+      },
+      "unassigned" : {
+        "height" : 12.8,
+        "left" : 2.65,
+        "top" : 68.48,
+        "width" : 31.29
+      }
+    }
+  },
+  "cart-jump" : {
+    "marks" : {
+      "cart-row" : {
+        "height" : 3.97,
+        "left" : 4.09,
+        "top" : 75.73,
+        "width" : 49.77
+      },
+      "highlighted" : {
+        "height" : 12.8,
+        "left" : 2.65,
+        "top" : 18.06,
+        "width" : 31.29
+      }
+    }
+  },
+  "cart-open-3" : {
+    "marks" : {
+      "cart" : {
+        "height" : 18.51,
+        "left" : 1.82,
+        "top" : 72.38,
+        "width" : 96.52
+      },
+      "cart-bar" : {
+        "height" : 6.69,
+        "left" : 1.82,
+        "top" : 84.21,
+        "width" : 96.36
+      },
+      "cart-knob" : {
+        "height" : 6.69,
+        "left" : 1.82,
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "remove" : {
+        "height" : 10.67,
+        "left" : 89.32,
+        "side" : "right",
+        "top" : 72.38,
+        "width" : 6.82
+      }
+    }
+  },
+  "home-widgets-large" : {
+    "marks" : {
+
+    }
+  },
+  "home-widgets-medium-small" : {
+    "marks" : {
+
+    }
+  },
+  "list" : {
+    "marks" : {
+      "layout" : {
+        "height" : 4.18,
+        "left" : 77.73,
+        "side" : "right",
+        "top" : 6.66,
+        "width" : 19.55
+      },
+      "no-store-toggle" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 10.7,
+        "width" : 94.55
+      },
+      "plus" : {
+        "height" : 6.69,
+        "left" : 83.64,
+        "side" : "right",
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "row-icon" : {
+        "height" : 6.28,
+        "left" : 2.73,
+        "top" : 25.38,
+        "width" : 17.27
+      },
+      "stores" : {
+        "height" : 4.43,
+        "left" : 2.73,
+        "top" : 6.49,
+        "width" : 74.09
+      },
+      "tabs" : {
+        "height" : 6.49,
+        "left" : 18.86,
+        "top" : 91.32,
+        "width" : 62.27
+      }
+    }
+  },
+  "list-collapsed" : {
+    "marks" : {
+      "collapsed" : {
+        "height" : 5.06,
+        "left" : 2.73,
+        "top" : 57.01,
+        "width" : 94.55
+      },
+      "layout" : {
+        "height" : 4.18,
+        "left" : 77.73,
+        "side" : "right",
+        "top" : 6.66,
+        "width" : 19.55
+      },
+      "no-store-toggle" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 10.7,
+        "width" : 94.55
+      },
+      "plus" : {
+        "height" : 6.69,
+        "left" : 83.64,
+        "side" : "right",
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "stores" : {
+        "height" : 4.43,
+        "left" : 2.73,
+        "top" : 6.49,
+        "width" : 74.09
+      },
+      "tabs" : {
+        "height" : 6.49,
+        "left" : 18.86,
+        "top" : 91.32,
+        "width" : 62.27
+      }
+    }
+  },
+  "mother-card" : {
+    "marks" : {
+      "layout" : {
+        "height" : 4.18,
+        "left" : 77.73,
+        "side" : "right",
+        "top" : 6.66,
+        "width" : 19.55
+      },
+      "no-store-toggle" : {
+        "height" : 3.77,
+        "left" : 2.73,
+        "top" : 10.7,
+        "width" : 94.55
+      },
+      "plus" : {
+        "height" : 6.69,
+        "left" : 83.64,
+        "side" : "right",
+        "top" : 84.21,
+        "width" : 14.55
+      },
+      "shared" : {
+        "height" : 12.8,
+        "left" : 34.24,
+        "top" : 18.06,
+        "width" : 62.88
+      },
+      "stores" : {
+        "height" : 4.43,
+        "left" : 2.73,
+        "top" : 6.49,
+        "width" : 74.62
+      },
+      "tabs" : {
+        "height" : 6.49,
+        "left" : 18.86,
+        "top" : 91.32,
+        "width" : 62.27
+      }
+    }
+  },
+  "mypage" : {
+    "marks" : {
+      "auto-lock" : {
+        "height" : 8.4,
+        "left" : 3.64,
+        "top" : 51.71,
+        "width" : 92.73
+      },
+      "categories" : {
+        "height" : 6.31,
+        "left" : 3.64,
+        "top" : 22.63,
+        "width" : 92.73
+      },
+      "plus" : {
+        "height" : 6.31,
+        "left" : 3.64,
+        "top" : 37.24,
+        "width" : 92.73
+      },
+      "record-on-add" : {
+        "height" : 6.31,
+        "left" : 3.64,
+        "top" : 67.57,
+        "width" : 92.73
+      },
+      "sharing" : {
+        "height" : 6.31,
+        "left" : 3.64,
+        "top" : 28.1,
+        "width" : 92.73
+      },
+      "stores" : {
+        "height" : 6.31,
+        "left" : 3.64,
+        "top" : 17.15,
+        "width" : 92.73
+      }
+    }
+  },
+  "purchase-complete" : {
+    "marks" : {
+      "complete" : {
+        "height" : 6.69,
+        "left" : 1.82,
+        "top" : 84.21,
+        "width" : 96.36
+      },
+      "knob-start" : {
+        "height" : 6.69,
+        "left" : 1.82,
+        "top" : 84.21,
+        "width" : 14.55
+      }
+    }
+  },
+  "reminder" : {
+    "marks" : {
+      "backup" : {
+        "height" : 4.43,
+        "left" : 8.64,
+        "top" : 70.19,
+        "width" : 83.18
+      },
+      "reminder" : {
+        "height" : 4.43,
+        "left" : 50,
+        "top" : 36.02,
+        "width" : 41.82
+      },
+      "save" : {
+        "height" : 4.6,
+        "left" : 80.91,
+        "side" : "right",
+        "top" : 8.58,
+        "width" : 14.55
+      },
+      "switch" : {
+        "height" : 5.06,
+        "left" : 3.64,
+        "top" : 41.81,
+        "width" : 92.73
+      },
+      "wheels" : {
+        "height" : 23.43,
+        "left" : 12.73,
+        "top" : 46.65,
+        "width" : 74.55
+      }
+    }
+  },
+  "report" : {
+    "marks" : {
+      "buy-again" : {
+        "height" : 3.77,
+        "left" : 72.65,
+        "side" : "right",
+        "top" : 63.35,
+        "width" : 19.17
+      },
+      "categories" : {
+        "height" : 29.01,
+        "left" : 8.18,
+        "top" : 24.37,
+        "width" : 83.64
+      },
+      "category-title" : {
+        "height" : 2.72,
+        "left" : 8.18,
+        "top" : 24.37,
+        "width" : 27.35
+      },
+      "first-row" : {
+        "height" : 2.96,
+        "left" : 22.73,
+        "top" : 62.83,
+        "width" : 9.09
+      },
+      "month" : {
+        "height" : 5.44,
+        "left" : 24.55,
+        "top" : 6.07,
+        "width" : 50.91
+      },
+      "search" : {
+        "height" : 5.86,
+        "left" : 2.73,
+        "top" : 85.04,
+        "width" : 94.55
+      },
+      "stores" : {
+        "height" : 6.52,
+        "left" : 2.73,
+        "top" : 15.59,
+        "width" : 55.68
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ layout: home
 金額・プランはこのページだけに書く（docs/public-site.md）。Web からは購入できないので、加入のボタンは置かず、アプリのマイページから加入することを書く。
 「できること」の絵と言葉は、アプリの購入の画面（help/screenshots/plus-sheet.png）の、加入するとできることの項目と同じにする（絵は scripts/make-guide-site-images.swift で切り出す）。
 購入の画面の最後の項目「加入しなくても使えること」は、このページでは同じ名前の節（#free）に当たるので、「できること」には並べない。
+「できること」のカードの下には、その機能を使っている時の実際の画面（使い方のページと同じ画像）を添える。
 {% endcomment %}
 {% capture app_store_download_url %}https://apps.apple.com/app/apple-store/id{{ site.app_store_id }}?{{ site.app_store_campaign }}{% endcapture %}
 
@@ -49,6 +50,7 @@ layout: home
           <h3>グループ共有</h3>
           <p>家族などを招待して、選んだ商品を共有できます。グループは複数作れて、どのグループの商品も自分だけの商品も、ひとつのリストで見られます。</p>
         </div>
+        <img class="plus-feature-shot" loading="lazy" src="{{ '/images/sharing-badges.png' | relative_url }}" alt="共有しているヨーグルトのカード。右上にグループのアイコン、その下に追加した人のアイコン、左上のチェックの下にカゴに入れた人のアイコンが付いている" width="440" height="238">
       </li>
       <li>
         <img src="{{ '/images/plus-feature-widget.png' | relative_url }}" alt="" width="112" height="115">
@@ -56,6 +58,7 @@ layout: home
           <h3>ウィジェットから<wbr>カゴに</h3>
           <p>中と大のウィジェットが使えるようになり、たくさんの商品を一度に見られます。ウィジェットの商品をタップすると、そのままカゴに入れられます（iOS 27 以降）。</p>
         </div>
+        <img class="plus-feature-shot" loading="lazy" src="{{ '/images/widget-medium.png' | relative_url }}" alt="ホーム画面に置いた中のウィジェット。10 の商品のアイコンが並び、タップしたキャベツ・レタス・牛乳にチェックが付いている。見出しのカゴの数は 3" width="371" height="185">
       </li>
     </ul>
     <p class="plus-note">共有グループを使うには、iCloud へのサインインとインターネットへの接続が必要です。使い方は、<a href="{{ '/guide/sharing/' | relative_url }}">買い物リストを共有する</a>と<a href="{{ '/guide/widgets/' | relative_url }}">買い物リストをホーム画面のウィジェットに出す</a>をご覧ください。</p>

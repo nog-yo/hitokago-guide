@@ -2,6 +2,8 @@
 title: レポートの見方と買い物のコツ
 guide_order: 3
 summary: 買った日や回数をレポートで振り返るほか、リマインドの通知や自分だけのアイコンを試せます。
+card_image: screen-report.png
+card_focus: 24
 description: 買い物リスト「ひとかご」のレポートで、購入履歴を月・お店・カテゴリ別に振り返る方法。買い忘れを防ぐ通知、自分だけのアイコンの作り方、値段の記録も紹介します。
 ---
 
@@ -12,6 +14,8 @@ description: 買い物リスト「ひとかご」のレポートで、購入履�
 {% include toc.html %}
 
 ## レポートで買い物を振り返る {#report}
+
+{% include guide-screen.html image="report" alt="レポートタブの全体。上から、月の切り替え、お店ごとの買い物の回数、カテゴリ別の個数、日付ごとの購入履歴が並び、いちばん下に「商品名で探す」の欄がある" marks="month,stores,categories,buy-again,search" labels="月を切り替える|お店ごとの買い物の回数。お店を選ぶと、そのお店の記録に絞れる|買った商品の個数が、カテゴリ別に並ぶ|購入履歴。「また買う」で、次のリストに追加できる|商品名で、すべての月から探す" %}
 
 ### 今月どこで買ったか見る
 
@@ -24,8 +28,6 @@ description: 買い物リスト「ひとかご」のレポートで、購入履�
 ![「ん」で探した結果。読みに「ん」を含む電池・保存水・柔軟剤とナンプラーに「追加済み」、にんにくに「カゴにある」、パン・りんご・シャンプーに最後に買った日と「また買う」が並ぶ]({{ '/images/tips-report-search.png' | relative_url }}){: width="402" height="727" loading="lazy"}
 
 「また買う」を押して「↑」で、その商品を次のリストに追加できます。
-
-![同じ日に買ったコーヒーと食パンの右に「また買う」が並ぶ購入履歴]({{ '/images/flow-history.png' | relative_url }}){: width="440" height="222" loading="lazy"}
 
 ### 1つの商品を何回買ったか見る
 
@@ -49,7 +51,7 @@ description: 買い物リスト「ひとかご」のレポートで、購入履�
 
 「予備の通知」も選んでおくと、その時刻にまだ購入済みになっていない場合だけ、もう一度通知が届きます。
 
-![シャンプーのリマインドで日時と予備の通知を選べる画面]({{ '/images/flow-reminder.png' | relative_url }}){: width="440" height="594" loading="lazy"}
+{% include guide-screen.html image="reminder" alt="牛乳の「商品を編集」の画面の全体。リマインドのスイッチがオンで、その下の日時が明日の 18:00 に合わせてある。さらに下に「予備の通知」の行がある。右上に「保存」がある" marks="switch,wheels,backup,save" labels="「リマインド」のスイッチをオンにする|通知してほしい日時を選ぶ|まだ買っていない時だけ、もう一度知らせる|「保存」を押す" %}
 
 ### 届いた通知から操作する
 
@@ -64,6 +66,9 @@ description: 買い物リスト「ひとかご」のレポートで、購入履�
 ## 自分だけのアイコンを作る
 
 iOS 27 以降の Apple Intelligence 対応 iPhone では、アイコンの選択画面で Image Playground を開き、商品のジェン文字を作れます。
+
+商品の編集 › アイコン
+{: .guide-place}
 
 ![アイコンの候補の右端にある、ジェン文字を作るボタンが赤丸で示されている]({{ '/images/tips-create-genmoji.png' | relative_url }}){: width="402" height="168" loading="lazy"}
 

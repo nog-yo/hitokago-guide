@@ -1,0 +1,50 @@
+{%- comment -%}
+使い方のページに、画面の全体のスクショを端末の枠に入れて置く。切り抜きだけでは画面のどこの話かが分からない所に使う
+（細部を見せたいだけの所は、切り抜きのままにする。使い分けは help/screenshots.md の「共通の撮り方」）。
+
+  image      画面の名前（images/screen-<名前>.png。scripts/make-guide-screens.swift が作る）
+  alt        画像の説明
+  marks      注目する所の枠の名前（_data/guide_screens.json のその画面の marks にある名前。複数は「,」で区切る）
+  labels     枠ごとの説明（「|」で区切る。枠が 2 つ以上の時は、枠と説明に同じ番号が付く）。
+             番号は marks に書いた順に付く。操作の順番がある時はその順に、無い時は画面の上から下へ並べる
+  title      端末の上に添える見出し（「母の iPhone」のように、2 つ並べた画面を見分ける時）
+  caption    画面の下に添える一文
+  zoom       細部を読めるように添える、同じ画面の拡大の名前（images/zoom-<名前>.png）と、その zoom_alt・zoom_width・zoom_height
+
+引数は、二重引用符で囲んだ文字で書く（scripts/check-guide-site.py が、この書き方の marks と labels を位置の表と照らす）。
+{%- endcomment -%}
+{%- assign keys = include.marks | split: "," -%}
+{%- assign labels = include.labels | split: "|" -%}
+{%- assign screen = site.data.guide_screens[include.image] -%}
+<figure class="guide-screen">
+{%- if include.title -%}
+<p class="guide-screen-title">{{ include.title }}</p>
+{%- endif -%}
+<div class="guide-screen-device">
+<img src="{{ '/images/screen-' | append: include.image | append: '.png' | relative_url }}" alt="{{ include.alt }}" width="360" height="782" loading="lazy">
+{%- for key in keys -%}
+{%- assign box = screen.marks[key] -%}
+<span class="guide-screen-mark{% if box.side == 'right' %} guide-screen-mark-right{% endif %}" style="top: {{ box.top }}%; left: {{ box.left }}%; width: {{ box.width }}%; height: {{ box.height }}%;" aria-hidden="true">{% if keys.size > 1 %}<b>{{ forloop.index }}</b>{% endif %}</span>
+{%- endfor -%}
+</div>
+{%- if include.labels or include.caption or include.zoom -%}
+<figcaption>
+{%- if include.labels -%}
+<ol class="guide-screen-labels{% if labels.size == 1 %} guide-screen-labels-single{% endif %}" role="list">
+{%- for label in labels -%}
+<li>{{ label }}</li>
+{%- endfor -%}
+</ol>
+{%- endif -%}
+{%- if include.zoom -%}
+<div class="guide-screen-zoom">
+<span>拡大</span>
+<img src="{{ '/images/zoom-' | append: include.zoom | append: '.png' | relative_url }}" alt="{{ include.zoom_alt }}" width="{{ include.zoom_width }}" height="{{ include.zoom_height }}" loading="lazy">
+</div>
+{%- endif -%}
+{%- if include.caption -%}
+<p>{{ include.caption }}</p>
+{%- endif -%}
+</figcaption>
+{%- endif -%}
+</figure>

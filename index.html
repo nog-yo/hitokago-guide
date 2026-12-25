@@ -107,11 +107,31 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
       </li>
     </ol>
 
+    <h3 id="home-screens-title">アプリの画面</h3>
+    <p>画面は 3 つのタブに分かれています。ふだん使うのは、リストとカゴのある買い物タブです。</p>
+    <ul class="home-screens" role="list" tabindex="0" aria-labelledby="home-screens-title">
+      <li>
+        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-card.png' | relative_url }}" alt="買い物タブの全体。上に購入先の列、その下に売り場ごとの商品のカード、左下にカゴ、右下に「＋」がある" width="360" height="782"></div>
+        <b>買い物</b>
+        <span>買うものを追加して、お店でカゴに入れ、レジのあとで購入済みにします。</span>
+      </li>
+      <li>
+        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-report.png' | relative_url }}" alt="レポートタブの全体。月の切り替え、お店ごとの買い物の回数、カテゴリ別の個数、日付ごとの購入履歴が並ぶ" width="360" height="782"></div>
+        <b>レポート</b>
+        <span>買った日や回数を振り返り、前に買った商品をもう一度リストに追加できます。</span>
+      </li>
+      <li>
+        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-mypage.png' | relative_url }}" alt="マイページの全体。購入先の管理、カテゴリの管理、共有グループ、ひとかごプラス、買い物の設定が並ぶ" width="360" height="782"></div>
+        <b>マイページ</b>
+        <span>お店と売り場の並び、共有するグループ、買い物の設定を変えられます。</span>
+      </li>
+    </ul>
+
     <h3>もっと詳しく見る</h3>
-    <ul class="home-cards" role="list">
+    <ul class="home-cards home-cards-pictured" role="list">
       {% assign guides = site.pages | where_exp: "item", "item.guide_order != nil" | sort: "guide_order" %}
       {% for guide in guides %}
-      <li><a href="{{ guide.url | relative_url }}"><b>{{ guide.title }}</b><span>{{ guide.summary }}</span></a></li>
+      <li><a href="{{ guide.url | relative_url }}">{% if guide.card_image %}<img loading="lazy" src="{{ '/images/' | append: guide.card_image | relative_url }}" alt="" width="96" height="96"{% if guide.card_focus %} style="object-position: 50% {{ guide.card_focus }}%;"{% endif %}>{% endif %}<div><b>{{ guide.title }}</b><span>{{ guide.summary }}</span></div></a></li>
       {% endfor %}
     </ul>
     <p>無料で使える範囲や、広告・アカウント登録については、<a href="{{ '/faq/' | relative_url }}">よくある質問（Q&amp;A）</a>にまとめています。</p>
