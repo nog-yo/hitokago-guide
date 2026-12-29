@@ -1,0 +1,10 @@
+<ul class="guide-topics" role="list">
+  {% assign guides = site.pages | where_exp: "item", "item.guide_order != nil" | sort: "guide_order" %}
+  {% for guide in guides %}
+    {% if guide.url == page.url %}
+      <li><span aria-current="page">{{ guide.link_title }}</span></li>
+    {% else %}
+      <li><a href="{{ guide.url | relative_url }}">{{ guide.link_title }}</a></li>
+    {% endif %}
+  {% endfor %}
+</ul>

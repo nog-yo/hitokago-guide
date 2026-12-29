@@ -5,7 +5,7 @@ title_is_complete: true
 layout: home
 ---
 {% comment %}
-トップ。初めて知った人がアプリを使うかを決められるよう、何ができるかと、記録を iPhone の外に出さないことを見せる。
+トップ。初めて知った人がアプリを使うかを決められるよう、何ができるかと、買い物の記録の保存先・共有範囲を紹介する。
 アプリのマイページの「詳しい使い方」からもここに来るので、使い方への入口はヒーローのすぐ下に置く。
 区画ごとに幅いっぱいの地を敷くため、Markdown ではなく HTML で書く（見た目は assets/css/style.scss）。
 プライバシーの区画は privacy.md の「まとめ」と合わせる。データの扱いが変わる版では、ポリシーと一緒にここも直す（docs/public-site.md）。
@@ -59,8 +59,9 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
         </div>
       </div>
       <p class="home-catch">買い物リストに、<br><span>カゴがついた</span></p>
-      <p class="home-hero-lead"><span class="home-hero-lead-store">お店で手に取った商品を、アプリでもカゴに。<br></span>リストを共有すれば、売り場が別でも手分けして買えます。</p>
+      <p class="home-hero-lead">手に取った商品にチェック。売り場ごとに、あと何を買うかが分かります。リストを共有すれば手分けして買えます。</p>
       <a class="home-download" href="{{ app_store_download_url | escape }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
+      <p class="home-help-link"><a href="{{ '/guide/' | relative_url }}">詳しい使い方</a></p>
       <ul class="home-promises">
         <li><svg width="18" height="18" aria-hidden="true"><use href="#mark-lock-phone"/></svg><a href="#privacy">開発者へのデータ送信なし</a></li>
         <li><svg width="18" height="18" aria-hidden="true"><use href="#mark-no-account"/></svg><a href="#privacy">アカウント登録不要</a></li>
@@ -69,7 +70,7 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
     </div>
     <div class="home-hero-shot">
       <div class="home-hero-device">
-        <img src="{{ '/images/home-hero.png' | relative_url }}" alt="買い物タブの画面。売り場ごとに並んだ商品のカードと、キャベツとにんじんの入ったカゴ。トマトとにんじんは「家族」のグループに共有している商品で、にんじんは父が追加して母がカゴに入れた" width="320" height="695">
+        <img src="{{ '/images/home-hero.png' | relative_url }}" alt="売り場ごとに並ぶ商品。カゴにはキャベツと、父が追加して母がカゴに入れたにんじんがある" width="320" height="695">
       </div>
       {% include app-preview-video.html class="home-hero-video" poster="/images/home-hero.png" %}
     </div>
@@ -79,71 +80,65 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
 <section class="home-guide" id="guide">
   <div class="home-inner">
     <h2>買い物の基本の流れ</h2>
-    <div class="home-flow-video">
-      {% include app-preview-video.html poster="/images/app-preview-poster.png" %}
-    </div>
     <ol class="home-flow" role="list">
       <li>
-        <h3>家で、買うものを<span class="home-flow-tail">追加する<img class="home-flow-mark" src="{{ '/images/flow-mark-add.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
-        <p>買い物タブの「＋」をタップ。商品名を打って「↑」を押すと、リストに追加できます。</p>
+        <h3>買うものを<span class="home-flow-tail">追加する<img class="home-flow-mark" src="{{ '/images/flow-mark-add.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
+        <p>買い物タブの「＋」をタップ。商品名を入力し、「↑」で追加します。</p>
         <div class="home-flow-shots">
-          <img loading="lazy" src="{{ '/images/flow-add-panel.png' | relative_url }}" alt="ブロッコリーを入力した追加パネル。商品名の右に追加の矢印がある" width="440" height="144">
+          <img loading="lazy" src="{{ '/images/guide-flow-add.png' | relative_url }}" alt="ブロッコリーを入力した追加パネル。商品名の右に追加の矢印がある" width="440" height="150">
         </div>
       </li>
       <li>
-        <h3>お店で、手に取った商品を<span class="home-flow-tail">カゴへ<img class="home-flow-mark" src="{{ '/images/flow-mark-cart.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
-        <p>お店のカゴに入れたら、その商品のカードをタップ。チェックが付き、その売り場でまだ手に取っていない商品が分かります。</p>
+        <h3>手に取った商品を<span class="home-flow-tail">カゴへ<img class="home-flow-mark" src="{{ '/images/flow-mark-cart.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
+        <p>商品のカードをタップするとチェックが付きます。売り場ごとに、あと何を買えばいいかが分かります。</p>
         <div class="home-flow-shots">
-          <img loading="lazy" src="{{ '/images/flow-card-view.png' | relative_url }}" alt="野菜・果物の売り場で、カゴに入れたキャベツとにんじんにチェックが付き、トマトが残っている" width="440" height="309">
+          <img loading="lazy" src="{{ '/images/guide-flow-cart.png' | relative_url }}" alt="ブロッコリーのカードに緑のチェックが付き、トマトにはまだチェックが付いていない" width="440" height="282">
         </div>
       </li>
       <li>
-        <h3>レジのあとで、まとめて<span class="home-flow-tail">購入済みにする<img class="home-flow-mark" src="{{ '/images/flow-mark-purchased.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
-        <p>カゴを開いて、左端の丸を右端までスライド。買ったものは日付ごとに履歴に残り、今日買わなかったものは次のリストに残ります。</p>
+        <h3>会計後にまとめて<span class="home-flow-tail">購入済みにする<img class="home-flow-mark" src="{{ '/images/flow-mark-purchased.png' | relative_url }}" alt="" width="28" height="28"></span></h3>
+        <p>カゴを開き、白い丸を右端までスライド。買った商品は購入履歴に移り、買わなかった商品はリストに残ります。</p>
         <div class="home-flow-shots">
-          <img loading="lazy" src="{{ '/images/flow-slide-to-purchase.png' | relative_url }}" alt="カゴの下の帯で、白い丸を右へスライドしている途中" width="430" height="185">
-          <img loading="lazy" src="{{ '/images/flow-purchase-complete.png' | relative_url }}" alt="右端までスライドした後の帯。「お買い物完了！」と出て、右端の丸がチェックになっている" width="430" height="58">
+          <img loading="lazy" src="{{ '/images/guide-flow-remaining.png' | relative_url }}" alt="会計後、野菜・果物の売り場には買わなかったトマトだけが残っている" width="440" height="156">
+          <img loading="lazy" src="{{ '/images/guide-flow-complete.png' | relative_url }}" alt="「お買い物完了！」と表示され、白い丸がチェックに変わる" width="424" height="62">
         </div>
       </li>
     </ol>
 
-    <h3 id="home-screens-title">アプリの画面</h3>
-    <p>画面は 3 つのタブに分かれています。ふだん使うのは、リストとカゴのある買い物タブです。</p>
-    <ul class="home-screens" role="list" tabindex="0" aria-labelledby="home-screens-title">
-      <li>
-        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-card.png' | relative_url }}" alt="買い物タブの全体。上に購入先の列、その下に売り場ごとの商品のカード、左下にカゴ、右下に「＋」がある" width="360" height="782"></div>
-        <b>買い物</b>
-        <span>買うものを追加して、お店でカゴに入れ、レジのあとで購入済みにします。</span>
-      </li>
-      <li>
-        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-report.png' | relative_url }}" alt="レポートタブの全体。月の切り替え、お店ごとの買い物の回数、カテゴリ別の個数、日付ごとの購入履歴が並ぶ" width="360" height="782"></div>
-        <b>レポート</b>
-        <span>買った日や回数を振り返り、前に買った商品をもう一度リストに追加できます。</span>
-      </li>
-      <li>
-        <div class="home-screens-device"><img loading="lazy" src="{{ '/images/screen-mypage.png' | relative_url }}" alt="マイページの全体。購入先の管理、カテゴリの管理、共有グループ、ひとかごプラス、買い物の設定が並ぶ" width="360" height="782"></div>
-        <b>マイページ</b>
-        <span>お店と売り場の並び、共有するグループ、買い物の設定を変えられます。</span>
-      </li>
-    </ul>
+    <p id="home-screens-title"><a href="{{ '/guide/' | relative_url }}">詳しい使い方を見る ›</a></p>
+    <div class="home-flow-video">
+      {% include app-preview-video.html poster="/images/home-hero.png" %}
+      <p>動画を再生できない場合は、上の画像で流れを確認できます。</p>
+    </div>
+  </div>
+</section>
 
-    <h3>もっと詳しく見る</h3>
-    <ul class="home-cards home-cards-pictured" role="list">
-      {% assign guides = site.pages | where_exp: "item", "item.guide_order != nil" | sort: "guide_order" %}
-      {% for guide in guides %}
-      <li><a href="{{ guide.url | relative_url }}">{% if guide.card_image %}<img loading="lazy" src="{{ '/images/' | append: guide.card_image | relative_url }}" alt="" width="96" height="96"{% if guide.card_focus %} style="object-position: 50% {{ guide.card_focus }}%;"{% endif %}>{% endif %}<div><b>{{ guide.title }}</b><span>{{ guide.summary }}</span></div></a></li>
-      {% endfor %}
-    </ul>
-    <p>無料で使える範囲や、広告・アカウント登録については、<a href="{{ '/faq/' | relative_url }}">よくある質問（Q&amp;A）</a>にまとめています。</p>
+<section class="home-sharing">
+  <div class="home-inner">
+    <div>
+      <h2>別々の売り場で、手分けして買う</h2>
+      <p>相手がカゴに入れると、自分の画面にもチェックが付きます。誰が手に取ったか分かるので、同じ商品を買わずに済みます。</p>
+      <p>招待された人は無料で参加できます。グループ作成・招待と、共有する商品の追加・編集・削除にはひとかごプラスが必要です。</p>
+      <p><a href="{{ '/plus/#sharing-example' | relative_url }}">手分けして買う例を見る ›</a></p>
+    </div>
+    <div class="home-sharing-example">
+      <figure>
+        <img loading="lazy" src="{{ '/images/guide-sharing-mother-carrot.png' | relative_url }}" alt="母の画面。カゴに入れたにんじんのカードにチェックが付いている" width="115" height="107">
+        <figcaption>母がカゴに入れる</figcaption>
+      </figure>
+      <figure>
+        <img loading="lazy" src="{{ '/images/guide-sharing-my-carrot.png' | relative_url }}" alt="自分の画面。にんじんのチェックの下に「母」の印が付いている" width="115" height="107">
+        <figcaption>自分にもチェックが付く</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-    <h3>買い物のヒント</h3>
-    <ul class="home-cards" role="list">
-      {% assign articles = site.pages | where_exp: "item", "item.article_order != nil" | sort: "article_order" %}
-      {% for article in articles %}
-      <li><a href="{{ article.url | relative_url }}"><b>{{ article.title }}</b><span>{{ article.summary }}</span></a></li>
-      {% endfor %}
-    </ul>
-    <p class="home-guide-note">アプリの更新により、画面や動きがこのサイトの説明と異なる場合があります。</p>
+<section class="home-free">
+  <div class="home-inner">
+    <h2>ふだんの買い物は無料で</h2>
+    <p>自分用の買い物リスト、カゴ、購入履歴、リマインドの通知は無料で使えます。</p>
+    <p><a href="{{ '/plus/#free' | relative_url }}">無料とひとかごプラスの違いを見る ›</a></p>
   </div>
 </section>
 
@@ -152,8 +147,8 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
     <div class="home-privacy-text">
       <svg class="home-privacy-mark" width="60" height="60" aria-hidden="true"><use href="#mark-lock-phone"/></svg>
       <p class="home-privacy-eyebrow">プライバシー</p>
-      <h2>買い物の記録は、<wbr>あなたと、<wbr>あなたが選んだ<wbr>人だけのもの。</h2>
-      <p class="home-privacy-lead">追加した商品、買った日、金額といった買い物の記録は、<b>あなたの iPhone と、あなた自身の iCloud に保存します。開発者にも、ほかの誰にも送りません。</b>共有した商品は、共有したグループの人にだけ見えます。</p>
+      <h2>買い物の記録は、<wbr>あなたと<wbr>あなたが選んだ<wbr>人だけのもの。</h2>
+      <p class="home-privacy-lead">買い物の記録は iPhone に保存し、ご自身の iCloud で同期できます。<b>共有相手以外には、開発者を含め誰にも送りません。</b>共有した商品とその購入履歴は、選んだグループのメンバーだけが見られます。</p>
     </div>
     <div class="home-privacy-facts">
       <dl class="home-privacy-list">
@@ -162,7 +157,7 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
         <div><dt><svg width="20" height="20" aria-hidden="true"><use href="#mark-no-tracking"/></svg>使い方の分析・追跡</dt><dd>なし</dd></div>
         <div><dt><svg width="20" height="20" aria-hidden="true"><use href="#mark-category"/></svg>カテゴリと<wbr>アイコンの判定</dt><dd>iPhone の中</dd></div>
       </dl>
-      <p class="home-privacy-note">iCloud での同期とリストの共有、Safari などの共有メニューから追加する時の通信は、<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>にまとめています。</p>
+      <p class="home-privacy-note">保存先や外部との通信については、<a href="{{ '/privacy/' | relative_url }}">プライバシーポリシー</a>をご覧ください。</p>
     </div>
   </div>
 </section>
@@ -170,9 +165,9 @@ Apple の SF Symbols は、Apple の製品で動くアプリの開発にしか�
 <section class="home-contact" id="contact">
   <div class="home-inner">
     <h2>お問い合わせ</h2>
-    <p>ご意見・ご要望・不具合のお知らせは、次のメールアドレスへお送りください。いただいたメールはすべて読んでいますが、個別のお返事はお約束できません。</p>
-    <p><code>cabbies.hunkers_93 @ icloud.com</code> ←スペースを抜いてください。</p>
-    <p>アプリを気に入っていただけたら、App Store でレビューをいただけると励みになります。<br><a href="https://apps.apple.com/app/id{{ site.app_store_id }}?action=write-review">App Store でレビューを書く ›</a></p>
+    <p>ご意見・ご要望、不具合のご報告はメールでお寄せください。すべて読んでいますが、個別にお返事できない場合があります。</p>
+    <p><code>cabbies.hunkers_93 @ icloud.com</code> （スペースを除いてください）</p>
+    <a class="home-download" href="{{ app_store_download_url | escape }}"><img src="{{ '/images/app-store-badge.svg' | relative_url }}" alt="App Store からダウンロード" width="131" height="48"></a>
   </div>
 </section>
 

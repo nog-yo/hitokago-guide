@@ -152,7 +152,7 @@
         "height" : 18.51,
         "left" : 1.82,
         "top" : 72.38,
-        "width" : 96.52
+        "width" : 96.36
       },
       "cart-bar" : {
         "height" : 6.69,
@@ -176,14 +176,10 @@
     }
   },
   "home-widgets-large" : {
-    "marks" : {
-
-    }
+    "marks" : {}
   },
   "home-widgets-medium-small" : {
-    "marks" : {
-
-    }
+    "marks" : {}
   },
   "list" : {
     "marks" : {
@@ -408,11 +404,11 @@
         "height" : 3.77,
         "left" : 72.65,
         "side" : "right",
-        "top" : 63.35,
+        "top" : 57.85,
         "width" : 19.17
       },
       "categories" : {
-        "height" : 29.01,
+        "height" : 23.5,
         "left" : 8.18,
         "top" : 24.37,
         "width" : 83.64
@@ -426,8 +422,8 @@
       "first-row" : {
         "height" : 2.96,
         "left" : 22.73,
-        "top" : 62.83,
-        "width" : 9.09
+        "top" : 57.32,
+        "width" : 12.73
       },
       "month" : {
         "height" : 5.44,

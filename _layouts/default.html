@@ -28,6 +28,9 @@ jekyll-seo-tag に title を作らせると「ページの題名 | ひとかご�
     <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/icons/favicon.png' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    {% if page.open_fragment_details %}
+    <script defer src="{{ '/assets/js/faq.js' | relative_url }}"></script>
+    {% endif %}
   </head>
   <body>
     {% include header.html %}

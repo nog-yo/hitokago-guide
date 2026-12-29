@@ -479,7 +479,7 @@ html { scroll-padding-top: 64px; }
   .home-flow-video { display: none; }
 }
 
-// 使い方への入口（アプリのマイページから来た人がすぐ選べるよう、ヒーローの直下に置く）
+// トップの基本の流れ。以前のアプリから開く #guide もこの区画に届く。
 .home .home-guide {
   background: var(--grouped);
   padding: 32px 0;
@@ -497,12 +497,12 @@ html { scroll-padding-top: 64px; }
   h3 { font-size: 18px; margin-bottom: 4px; }
   p { margin: 0 0 12px; line-height: 1.6; }
   img { display: block; max-width: 100%; height: auto; border-radius: 12px; }
-  // 手順 3 は、スライドの途中の画像のすぐ下に、スライドした後の帯を置く
+  // 手順 3 では、買わなかった商品と購入完了の帯を続けて見せる。
   img + img { margin-top: 8px; }
   @media (max-width: 800px) { grid-template-columns: 1fr; }
 }
 
-// 狭い画面では、手順の上に動画を置く（上の「トップの動画」）。使い方のページの動画（_includes/widget-video.html）も同じ見た目にする。
+// 狭い画面では、手順の後に動画を置く（上の「トップの動画」）。使い方のページの動画（_includes/widget-video.html）も同じ見た目にする。
 // 動画の中に端末の枠と字幕があるので、枠は付けずに角だけ丸める
 .home-flow-video, .guide-video {
   margin: 16px 0 8px;
@@ -550,46 +550,7 @@ html { scroll-padding-top: 64px; }
   border-radius: 0;
 }
 
-.home-cards {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  @media (max-width: 720px) { grid-template-columns: 1fr; }
-  gap: 12px;
-  a {
-    display: block;
-    height: 100%;
-    background: var(--card);
-    border-radius: 14px;
-    padding: 16px;
-    color: var(--ink);
-    border: 1px solid transparent;
-    &:hover { text-decoration: none; border-color: var(--green); }
-  }
-  b { display: block; font-size: 16px; margin-bottom: 4px; }
-  b::after { content: " ›"; color: var(--sub-ink); }
-  span { display: block; font-size: 13px; line-height: 1.6; color: var(--sub-ink); }
-}
-// 使い方のページへのカードに、そのページで見せる画面の一部を添える（どんな画面の話かが、題名を読む前に分かるように）
-.home-cards-pictured a {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 14px;
-  align-items: center;
-  img {
-    display: block;
-    width: 96px;
-    height: 96px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    object-fit: cover;
-    object-position: 50% 0;
-    background: #F2F2F7;
-  }
-}
-// アプリの 3 つのタブの画面を並べた見取り図。狭い画面では、横に送って見る（キーボードでも送れるよう、index.html で tabindex を付けている）
+// 使い方一覧に置く 3 つのタブの見取り図。狭い画面では横に送って見る。
 .home-screens {
   list-style: none;
   padding: 0;
@@ -736,8 +697,8 @@ html { scroll-padding-top: 64px; }
   // 端末は全体を見せる（上の部分だけにすると、画面の下にあるカゴが隠れるため）
   .home .home-hero .home-inner {
     grid-template-columns: minmax(0, 1fr) 40%;
-    grid-template-areas: "app app" "catch shot" "lead shot" "download shot" "promises shot" ". shot";
-    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas: "app app" "catch shot" "lead shot" "download shot" "help shot" "promises shot" ". shot";
+    grid-template-rows: auto auto auto auto auto auto 1fr;
     gap: 0 16px;
     align-items: start;
   }
@@ -746,8 +707,7 @@ html { scroll-padding-top: 64px; }
   // 見出しの各行が左の列に 1 行で収まるよう、画面の幅に合わせて小さくする
   .home-catch { grid-area: catch; font-size: clamp(18px, 6vw, 26px); margin-bottom: 10px !important; }
   .home-hero-lead { grid-area: lead; font-size: 14px; line-height: 1.6; margin-bottom: 14px !important; text-wrap: pretty; }
-  // 1 行目（お店でカゴに入れること）は、端末の画面とキャッチで伝わるので、左の列が長くならないよう省く
-  .home-hero-lead-store { display: none; }
+  .home-help-link { grid-area: help; }
   .home-download { grid-area: download; margin: 0 0 12px; }
   .home-promises { grid-area: promises; flex-direction: column; margin-bottom: 32px; li { white-space: normal; } }
   .home-hero-shot { grid-area: shot; padding: 0 0 32px; }
@@ -777,31 +737,6 @@ html { scroll-padding-top: 64px; }
   .home .home-privacy h2 { font-size: 26px; }
 }
 
-// ひとかごプラスのページ（plus.html）。トップと同じ区画の作り（home のレイアウト）で、ヒーローはトップのものを使い回す。
-// 区画の地は、ヒーロー（薄い緑）→ できること（灰）→ 料金（白）→ 加入しなくても使えること（灰）→ 加入と解約（白）と交互にする
-.plus-price {
-  font-size: 15px;
-  color: var(--hero-sub-ink);
-  margin: 4px 0 0 !important;
-  b { font-size: 22px; color: var(--hero-ink); margin-right: 2px; }
-  span { white-space: nowrap; }
-  a { margin-left: 12px; white-space: nowrap; }
-}
-
-.plus-example {
-  align-self: center;
-  margin: 0 0 48px;
-  padding: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  figure { margin: 0; }
-  figure + figure { margin-top: 20px; }
-  img { display: block; width: 100%; height: auto; border-radius: 8px; }
-  figcaption { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--ink); }
-}
-
-.plus-section-lead { font-size: 16px; line-height: 1.7; color: var(--sub-ink); margin-bottom: 24px !important; }
 
 .plus-note {
   font-size: 13px;
@@ -869,27 +804,6 @@ p.plus-note { margin: 16px 0 0; }
 
 .home .plus-free { background: var(--grouped); }
 
-// 加入しなくても使えること。設定アプリの行と同じ形（塗りの角丸、左に項目、右に値）
-.plus-free-list {
-  max-width: 640px;
-  margin: 0;
-  padding: 0 16px;
-  background: var(--card);
-  border-radius: 14px;
-  div {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 13px 0;
-    font-size: 16px;
-    line-height: 1.4;
-  }
-  div + div { border-top: 1px solid var(--line); }
-  dt { font-weight: 400; }
-  dd { margin: 0; color: var(--green); font-weight: 600; white-space: nowrap; }
-  @media (prefers-color-scheme: dark) { dd { color: #8FD3AE; } }
-}
 
 .plus-howto {
   h2 { font-size: 22px; }
@@ -907,9 +821,111 @@ p.plus-note { margin: 16px 0 0; }
 }
 
 @media (max-width: 720px) {
-  // 商品と「父」の印を読めるように、紹介文と実画面を縦に並べる。
-  .home .plus-hero .home-inner { display: block; }
-  .plus-hero .home-catch br { display: none; }
-  .plus-example { margin: 20px 0 32px; }
   .plus-plan-price b { font-size: 34px; }
+}
+
+// 使い方の入口では、先に操作名とよくある困りごとを探せるようにする。
+.guide-index {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: start;
+  gap: 24px;
+  margin: 24px 0 32px;
+  @media (max-width: 720px) { grid-template-columns: 1fr; }
+  h2 { margin-top: 0; }
+}
+
+.markdown-body .guide-topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  li { margin: 0; }
+  li + li { border-top: 1px solid var(--line); }
+  a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    font-weight: 600;
+    &::after { content: "›" / ""; }
+    &:hover, &:focus-visible { background: var(--grouped); }
+  }
+}
+
+.home-sharing {
+  .home-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px;
+    @media (max-width: 720px) { grid-template-columns: 1fr; }
+  }
+}
+.home-sharing-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  figure { margin: 0; flex: 0 1 150px; }
+  img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--sub-ink); }
+  @media (max-width: 720px) { figure { flex: 1 1 110px; max-width: 150px; } }
+}
+
+.home-free { background: var(--grouped); }
+.home .home-help-link { margin-top: 12px; }
+
+.home .plus-heading {
+  padding: 24px 0 12px;
+  .home-app { margin-bottom: 8px; }
+  .home-app h1 { color: var(--ink); }
+  .home-app p, .home-hero-lead { color: var(--sub-ink); }
+}
+.home .plus-free { padding-top: 24px; }
+.plus-comparison {
+  width: 100%;
+  max-width: 760px;
+  margin: 20px 0;
+  border-collapse: collapse;
+  background: var(--card);
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  thead { background: var(--grouped); }
+  th[scope="row"] { width: 55%; font-weight: 500; }
+  @media (max-width: 440px) {
+    th, td { padding: 8px; }
+    th[scope="row"] { width: 44%; }
+  }
+}
+.plus-example-section {
+  img { display: block; max-width: 100%; height: auto; border-radius: 12px; margin: 0 0 20px; }
+  h3 { margin-top: 24px; }
+}
+
+
+.markdown-body .faq-answer {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 12px;
+  summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+  summary:focus-visible { outline: 2px solid var(--green); }
+}
+
+.markdown-body .guide-topics-jump {
+  margin: 4px 0 16px;
+  a { display: inline-block; padding: 6px 0; }
+}
+
+.markdown-body .guide-other-topics {
+  max-width: 480px;
+  margin-top: 48px;
+  h2 { margin: 0 0 12px; font-size: 20px; }
+  .guide-topics { font-size: 0.875rem; }
+  .guide-topics a, .guide-topics [aria-current="page"] { padding: 8px 12px; }
+  .guide-topics [aria-current="page"] {
+    display: block;
+    font-weight: 600;
+    background: var(--grouped);
+  }
+  p { margin: 12px 0 0; }
 }
